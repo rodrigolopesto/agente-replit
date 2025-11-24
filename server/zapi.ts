@@ -34,13 +34,10 @@ export async function sendMessage(
     console.log(`   📦 Payload:`, JSON.stringify(payload));
 
     console.log(`   ⏳ Aguardando resposta da Z-API...`);
-    const clientToken = (config as any).clientToken || config.token;
     const response = await axios.post(url, payload, {
       timeout: 10000,
       headers: {
         'Content-Type': 'application/json',
-        'Authorization': `Bearer ${clientToken}`,
-        'X-Client-Token': clientToken,
       }
     });
 
