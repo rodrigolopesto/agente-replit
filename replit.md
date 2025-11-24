@@ -5,29 +5,37 @@ Full-stack WhatsApp AI Agent platform for Cidade Viva loteamento sales automatio
 
 **Status:** ✅ MVP COMPLETO | 🚀 PRODUCTION LIVE  
 **URL Produção:** http://173.208.232.72:5000  
-**Última Atualização:** Novembro 24, 2025 - Z-API Configuration FULLY FUNCTIONAL
+**Repositório:** https://github.com/rodrigolopesto/agente-replit  
+**Última Atualização:** Novembro 24, 2025 - Client-Token + Git Deployment FUNCTIONAL
 
-## Latest Status - FINAL (Nov 24, 2025)
+## Latest Status - PRODUCTION DEPLOYED (Nov 24, 2025)
 
-### ✅ Z-API Configuration - COMPLETE & TESTED
-- Fixed all 10 TypeScript errors in Settings page
-- Type-safe ZapiConfig schema with database persistence
-- GET endpoint returns full config including webhookUrl
-- POST endpoint saves and validates Z-API credentials
-- Frontend displays: Instance ID, Token, URL Base, **URL do Webhook**
-- Database: Storing and retrieving configurations successfully
-- **VPS Testing PASSED**: Endpoint returns webhookUrl correctly
+### ✅ GitHub Integration & Deployment - COMPLETE
+- GitHub repository configured: https://github.com/rodrigolopesto/agente-replit
+- Git deployment workflow established (git pull → npm build → restart)
+- VPS successfully pulling code from GitHub main branch
+- .gitignore configured to prevent secrets exposure
+- Automated deployment ready for future updates
 
-### Test Response (VPS Live):
+### ✅ Z-API Configuration with Client-Token - COMPLETE & TESTED
+- **Client-Token field** added to schema, backend, and frontend
+- Database column `client_token` created and tested
+- Frontend Settings page displays all 5 fields: Instance ID, Token, **Client-Token**, URL Base, Webhook URL
+- POST endpoint saves and validates all credentials including clientToken
+- GET endpoint returns full config with clientToken
+- **VPS Production Testing PASSED**: All fields working correctly
+
+### Test Response (VPS Production):
 ```json
 {
   "id": "ee1826e1-4d07-4ae4-9ad7-3aa85d3784c3",
   "instanceId": "3E7A4AFC12F4D081CBC1BEF0AADBDFFC",
-  "token": "F00052A3D849FE4EABE86442",
+  "token": "72E99550A0E5769E395E78DB",
+  "clientToken": "MEU_CLIENT_TOKEN_TESTE",
   "baseUrl": "https://api.z-api.io",
   "webhookUrl": "http://localhost:5000/api/webhook/zapi",
   "isConnected": 0,
-  "updatedAt": "2025-11-24T18:09:55.639Z"
+  "updatedAt": "2025-11-24T20:13:54.995Z"
 }
 ```
 
@@ -58,15 +66,13 @@ Full-stack WhatsApp AI Agent platform for Cidade Viva loteamento sales automatio
 ### Start Command:
 ```bash
 cd /opt/whatsapp-agent
-cat > run-app.sh << 'SCRIPT'
-#!/bin/bash
-export DATABASE_URL=postgresql://neondb_owner:npg_T3C5iYtSRHOg@ep-sparkling-wind-a6ospx53.us-west-2.aws.neon.tech/neondb?sslmode=require
-export OPENAI_API_KEY=sk-test-key
-export NODE_ENV=production
-exec node dist/index.js
-SCRIPT
-chmod +x run-app.sh
-nohup ./run-app.sh > /tmp/app.log 2>&1 &
+# Ensure .env.production exists with:
+# DATABASE_URL=<postgresql connection string>
+# OPENAI_API_KEY=<your openai key>
+# NODE_ENV=production
+
+source .env.production
+nohup node dist/index.js > /tmp/app.log 2>&1 &
 ```
 
 ## User Preferences
