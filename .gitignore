@@ -1,0 +1,65 @@
+# Dependencies
+node_modules/
+.npm
+.pnpm-store
+
+# Build outputs
+dist/
+build/
+*.tsbuildinfo
+
+# Environment variables (NUNCA commitar!)
+.env
+.env.local
+.env.production
+.env.*.local
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+/tmp/
+
+# Database
+*.sqlite
+*.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Replit specific
+.replit
+.upm
+.cache
+.config
+replit.nix
+
+# System files
+.Trash-*
+Thumbs.db
+
+# Build artifacts
+.next/
+out/
+
+# Testing
+coverage/
+
+# Temporary files
+*.tmp
+*.temp
+.eslintcache
+
+# Backup files
+*.bak
+*.backup
+shared/schema.ts.bak
+attached_assets/

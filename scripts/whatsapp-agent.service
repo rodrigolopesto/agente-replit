@@ -1,0 +1,29 @@
+[Unit]
+Description=WhatsApp AI Agent
+After=network.target
+
+[Service]
+Type=simple
+User=whatsapp-agent
+WorkingDirectory=/opt/whatsapp-agent
+EnvironmentFile=/opt/whatsapp-agent/.env
+
+# IMPORTANTE: Ajustar o caminho do Node conforme sua instalação
+# Execute: which node (como usuário whatsapp-agent) para descobrir o caminho correto
+ExecStart=/usr/bin/node /opt/whatsapp-agent/dist/index.js
+
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=whatsapp-agent
+
+# Security hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/whatsapp-agent
+
+[Install]
+WantedBy=multi-user.target
