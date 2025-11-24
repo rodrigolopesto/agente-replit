@@ -101,6 +101,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                   {
                     instanceId: zapiConfig.instanceId,
                     token: zapiConfig.token,
+                    clientToken: zapiConfig.clientToken || undefined,
                     baseUrl: zapiConfig.baseUrl,
                   },
                   lead.phoneNumber,
@@ -436,12 +437,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
           console.log("📲 Z-API Config disponível, tentando enviar...");
           console.log("   Instance ID:", zapiConfig.instanceId.substring(0, 8) + "...");
           console.log("   Token:", zapiConfig.token.substring(0, 8) + "...");
+          console.log("   Client-Token:", zapiConfig.clientToken ? zapiConfig.clientToken.substring(0, 8) + "..." : "não configurado");
           console.log("   Base URL:", zapiConfig.baseUrl);
           
           const sent = await sendMessage(
             {
               instanceId: zapiConfig.instanceId,
               token: zapiConfig.token,
+              clientToken: zapiConfig.clientToken || undefined,
               baseUrl: zapiConfig.baseUrl,
             },
             phone,

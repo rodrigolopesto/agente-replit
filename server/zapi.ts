@@ -3,6 +3,7 @@ import axios from "axios";
 export interface ZApiConfig {
   instanceId: string;
   token: string;
+  clientToken?: string;
   baseUrl: string;
 }
 
